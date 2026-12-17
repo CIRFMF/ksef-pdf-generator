@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.1.54]
+
+### Zaplanowana data wydania [18.12.2026]
+
+- Usunięto pliki tłumaczeń json.
+- Poprawiono nieklikalny link do płatności.
+- Proprawiono wyświetlenie opisu płatności.
+- Zaktualizowano wersję vite oraz vitest.
+
+---
+
 ## [1.1.48]
 
 ### zaplanowana data wydania [6.11.2026]

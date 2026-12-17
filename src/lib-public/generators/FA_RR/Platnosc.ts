@@ -33,7 +33,7 @@ export function generatePlatnosc(platnosc: Platnosc | undefined): Content {
     table.push(formatText(i18n.t('invoice.payment.moneylessLink'), FormatTyp.Label));
     table.push({
       text: formatText(getValue(platnosc.LinkDoPlatnosci), FormatTyp.Link),
-      link: formatText(getValue(platnosc.LinkDoPlatnosci), FormatTyp.Link),
+      link: platnosc.LinkDoPlatnosci,
     } as ContentText);
   }
   if (hasValue(platnosc.IPKSeF)) {

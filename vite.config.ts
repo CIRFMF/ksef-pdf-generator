@@ -1,6 +1,6 @@
 import path from 'path';
 import { defineConfig } from 'vite';
-import dts from 'vite-plugin-dts';
+import dts from 'unplugin-dts/vite';
 
 export default defineConfig(({ mode }) => {
   const libRoot = 'src';
@@ -10,24 +10,24 @@ export default defineConfig(({ mode }) => {
     root: mode === 'production' ? '' : appRoot,
     resolve: {
       alias: {
-        '@shared': path.resolve(__dirname, 'src/shared'),
+        '@shared': path.resolve(import.meta.dirname, 'src/shared'),
       },
     },
     build: {
+      outDir: path.resolve(import.meta.dirname, 'dist'),
+      emptyOutDir: true,
       lib: {
         name: 'ksef-fe-invoice-converter',
-        entry: path.resolve(__dirname, libRoot, 'index.ts'),
-        outDir: path.resolve(__dirname, 'dist'),
-        emptyOutDir: true,
+        entry: path.resolve(import.meta.dirname, libRoot, 'index.ts'),
         formats: ['es', 'umd'],
-        rollupOptions: {
-          external: [/\.spec\.ts$/, /\.test\.ts$/, 'src/app-private', 'src/app-public'],
-        },
+      },
+      rollupOptions: {
+        external: [/\.spec\.ts$/, /\.test\.ts$/, 'src/app-private', 'src/app-public'],
       },
     },
 
     test: {
-      root: __dirname,
+      root: import.meta.dirname,
       globals: true,
       environment: 'jsdom',
       include: ['src/**/*.spec.{ts,tsx}', 'src/**/*.test.{ts,tsx}'],
@@ -48,7 +48,6 @@ export default defineConfig(({ mode }) => {
       dts({
         entryRoot: libRoot,
         insertTypesEntry: true,
-        outDir: path.resolve(__dirname, 'dist'),
         exclude: ['src/app-public'],
       }),
     ],

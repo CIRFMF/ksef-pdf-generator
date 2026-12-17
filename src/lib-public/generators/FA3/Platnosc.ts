@@ -12,7 +12,7 @@ import {
   makeBreakable,
 } from '../../../shared/PDF-functions';
 import { HeaderDefine } from '../../../shared/types/pdf-types';
-import { Platnosc } from '../../types/fa3.types';
+import { Platnosc, TerminOpis } from '../../types/fa3.types';
 import { generujRachunekBankowy } from './RachunekBankowy';
 import FormatTyp, { Position } from '../../../shared/enums/common.enum';
 import { translateMap } from '@shared/generators/common/functions';
@@ -37,7 +37,7 @@ export function generatePlatnosc(platnosc: Platnosc | undefined): Content {
     zaplataCzesciowaHeader.push({
       name: 'TerminOpis',
       title: i18n.t('invoice.payment.paymentDescription'),
-      format: FormatTyp.Date,
+      format: FormatTyp.Default,
     });
   }
 
@@ -130,11 +130,23 @@ export function generatePlatnosc(platnosc: Platnosc | undefined): Content {
       return {
         ...platnosc,
         TerminOpis: {
-          _text: `${platnosc.TerminOpis?.Ilosc?._text ?? ''} ${platnosc.TerminOpis?.Jednostka?._text ?? ''} ${platnosc.TerminOpis?.ZdarzeniePoczatkowe?._text ?? ''}`,
+          _text: prepareDescription(platnosc.TerminOpis),
         } as any,
       };
     }
   });
+
+  function prepareDescription(description: TerminOpis | undefined): string {
+    if (!description) {
+      return '';
+    }
+
+    const quantity = getValue(description.Ilosc);
+    const unit = getValue(description.Jednostka);
+    const initEvent = getValue(description.ZdarzeniePoczatkowe);
+
+    return `${quantity ? i18n.t('invoice.payment.quantity') + ': ' + quantity + ', ' : ''}${unit ? i18n.t('invoice.payment.unit') + ': ' + unit + ', ' : ''}${initEvent ? i18n.t('invoice.payment.initEvent') + ': ' + initEvent : ''}`;
+  }
 
   const tableTerminPlatnosci = getContentTable<(typeof terminPlatnosci)[0]>(
     zaplataCzesciowaHeader,
@@ -165,7 +177,7 @@ export function generatePlatnosc(platnosc: Platnosc | undefined): Content {
     table.push(formatText(i18n.t('invoice.payment.moneylessLink'), FormatTyp.Label));
     table.push({
       text: formatText(platnosc.LinkDoPlatnosci._text, FormatTyp.Link),
-      link: formatText(platnosc.LinkDoPlatnosci._text, FormatTyp.Link),
+      link: platnosc.LinkDoPlatnosci._text,
     } as ContentText);
   }
   if (platnosc.IPKSeF?._text) {
