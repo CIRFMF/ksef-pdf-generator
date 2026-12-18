@@ -655,6 +655,9 @@ export const pl = {
       paymentMethod2: 'Forma płatności: ',
       paymentMethod3: 'Forma zapłaty: ',
       transfer: 'Przelew',
+      quantity: 'Ilość',
+      unit: 'Jednostka',
+      initEvent: 'Zdarzenie początkowe',
     },
     qr1: {
       description:
