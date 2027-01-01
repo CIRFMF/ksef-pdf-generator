@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.1.55]
+
+### zaplanowana data wydania [01.01.2027]
+
+- Zaktualizowano wersję i18next.
+- Ujednolicono licencję w `package.json` z plikiem `LICENSE` (MIT).
+- Zmieniono nazwę paczki z `@akmf/ksef-fe-invoice-converter` na `@akmf/ksef-pdf-generator`.
+- Zmieniono nazwy plików wynikowych w katalogu `dist` z `ksef-fe-invoice-converter.*` na `ksef-pdf-generator.*`. Przy bezpośrednim korzystaniu z tych plików należy zaktulizować ścieżki.
+
+---
+
 ## [1.1.54]
 
 ### Zaplanowana data wydania [18.12.2026]
