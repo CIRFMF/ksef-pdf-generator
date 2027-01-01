@@ -17,12 +17,13 @@ export default defineConfig(({ mode }) => {
       outDir: path.resolve(import.meta.dirname, 'dist'),
       emptyOutDir: true,
       lib: {
-        name: 'ksef-fe-invoice-converter',
+        name: 'ksef-pdf-generator',
         entry: path.resolve(import.meta.dirname, libRoot, 'index.ts'),
         formats: ['es', 'umd'],
+        fileName: 'ksef-pdf-generator',
       },
       rollupOptions: {
-        external: [/\.spec\.ts$/, /\.test\.ts$/, 'src/app-private', 'src/app-public'],
+        external: [/\.spec\.ts$/, /\.test\.ts$/, 'src/app-public'],
       },
     },
 
@@ -48,7 +49,7 @@ export default defineConfig(({ mode }) => {
       dts({
         entryRoot: libRoot,
         insertTypesEntry: true,
-        exclude: ['src/app-public'],
+        exclude: ['src/app-public', 'src/**/*.spec.ts', 'src/**/*.test.ts'],
       }),
     ],
 

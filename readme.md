@@ -4,6 +4,11 @@ Biblioteka do generowania wizualizacji PDF faktur oraz UPO na podstawie plików 
 
 ---
 
+## Ważne - zmiana nazwy od wersji 1.1.55
+
+Nazwa biblioteki została zmieniona z `@akmf/ksef-fe-invoice-converter` na `@akmf/ksef-pdf-generator`.
+
+
 ## 1. Główne ustalenia
 
     Biblioteka zawiera następujące funkcjonalności:
@@ -36,7 +41,7 @@ Biblioteka do generowania wizualizacji PDF faktur oraz UPO na podstawie plików 
 
 Aplikacja uruchomi się domyślnie pod adresem: [http://localhost:5173/](http://localhost:5173/)
 
-## 2.1 Budowanie bibliotki
+## 2.1 Budowanie biblioteki
 
 1. Jak zbudować bibliotekę produkcyjnie:
    ```bash
@@ -46,10 +51,10 @@ Aplikacja uruchomi się domyślnie pod adresem: [http://localhost:5173/](http://
 ## 3. Jak wygenerować fakturę
 
 1. Po uruchomieniu aplikacji przejdź do **Wygeneruj wizualizacje faktury PDF**.
-2. Wybierz plik XML zgodny ze schemą **FA(1), FA(2) lub FA(3)**.
+2. Wybierz plik XML zgodny ze schemą **FA(1), FA(2), FA(3), FA_RR(1)** lub fakturę **PEF**.
 3. Przykładowy plik znajduje się w folderze:
    ```
-   examples/invoice.xml
+   assets/invoice.xml
    ```  
 4. Po wybraniu pliku, PDF zostanie wygenerowany.
 
@@ -133,9 +138,3 @@ Biblioteka wspiera lokalizację, poprzez użycie biblioteki i18next. Pliki z tł
 
 - Upewnij się, że pliki XML są poprawnie sformatowane zgodnie z odpowiednią schemą.
 - W przypadku problemów z Node.js, rozważ użycie menedżera wersji Node, np. [nvm](https://github.com/nvm-sh/nvm).
-
----
-
-## Ważne!!!
-
-Dodano obsługę faktur PEF - W najbliższym wydaniu będą dostępne na produkcji.
